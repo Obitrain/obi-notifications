@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.annotation.Keep
+import androidx.core.app.NotificationManagerCompat
 import com.facebook.proguard.annotations.DoNotStrip
 import com.facebook.react.bridge.ActivityEventListener
 import com.google.firebase.messaging.FirebaseMessaging
@@ -119,6 +120,14 @@ class ReactNativeNotifications @DoNotStrip constructor() : HybridReactNativeNoti
     }
     val manager = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     manager.createNotificationChannel(nativeChannel)
+  }
+
+  // Launchers badge the app from its tray notifications: there is no number to set, and
+  // nothing unread means the ones still shown are stale.
+  override fun setBadgeCount(count: Double) {
+    if (count > 0) return
+    val ctx = context ?: return
+    NotificationManagerCompat.from(ctx).cancelAll()
   }
 
   override fun onTokenReceived(callback: (String) -> Unit) {

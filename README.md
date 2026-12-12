@@ -142,6 +142,7 @@ const initial = await Notifications.getInitialNotification();
 | `getInitialNotification(): Promise<Notification \| undefined>` | both | Payload of the notification whose tap launched the app, `undefined` on a normal launch. iOS returns it once and then clears it. Android reads the launch intent's extras and returns them whenever they carry a `google.message_id` or `google.sent_time` key. |
 | `postLocalNotification(payload)` | Both | iOS requests alert permission and schedules a local notification after one second using `title`, `body`, and optional `id`; no APNs token is required. Android: Posts a notification immediately with `payload.title` and `payload.body` (or `payload.notification.title` / `.body`) on `payload.channelId`, else the FCM default channel from the manifest, else `default`. Create the channel with `setNotificationChannel` first; Android 8+ drops notifications on unknown channels. Tapping it re-enters the app with the payload (see the Android section). Used to display FCM messages that arrive while the app is in the foreground, which FCM does not display itself. |
 | `setNotificationChannel(config)` | Android | Creates or updates a notification channel. `importance` takes `NotificationManager` values 0 to 5. |
+| `setBadgeCount(count)` | both | iOS: sets the app icon number (`UNUserNotificationCenter.setBadgeCount` on iOS 16+, `applicationIconBadgeNumber` before), 0 clears it; needs the badge permission `registerRemoteNotifications` asks for. Android: launchers badge an app from its tray notifications and add up each one's `number`, so there is no count to set; 0 removes the app's delivered notifications (`cancelAll`, foreground-service ones stay) and any other value does nothing. |
 | `events()` | both | Returns the event registrars below. |
 
 | Event registrar | Callback |
@@ -176,7 +177,7 @@ The foreground, opened, and background callbacks receive a `completion` function
 - On Android, `registerNotificationReceivedBackground`'s completion value is accepted and ignored; only iOS has a fetch completion block.
 - Notifications rendered by FCM itself, tapped after a process kill while the task survives in recents, reach `getInitialNotification()` only with the `MainActivity` override shown in the Android section.
 - On iOS, the cold-start tap path and the `content-available` background path are wired but unverified on a device. Simulator APNs tokens are 80 bytes; physical devices return 32 bytes.
-- Out of scope by design: scheduled or local reminders, action buttons and categories, badge management, notification grouping, rich media attachments, and an inbox or history API.
+- Out of scope by design: scheduled or local reminders, action buttons and categories, notification grouping, rich media attachments, and an inbox or history API.
 
 ## Development
 
