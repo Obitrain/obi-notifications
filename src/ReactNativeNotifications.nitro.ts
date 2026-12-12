@@ -53,6 +53,12 @@ export interface ReactNativeNotifications extends HybridObject<{
   /** Android only: create/update a notification channel. No-op on iOS. */
   setNotificationChannel(channel: NotificationChannelConfig): void;
 
+  /**
+   * iOS: set the app icon number, 0 clears it.
+   * Android: at 0, remove the app's delivered notifications; otherwise no-op.
+   */
+  setBadgeCount(count: number): void;
+
   /** Raw APNs device token (hex) on iOS, Firebase Installation ID on Android. */
   onTokenReceived(callback: (deviceToken: string) => void): void;
 

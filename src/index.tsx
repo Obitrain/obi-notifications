@@ -118,6 +118,14 @@ export const Notifications = {
     native.setNotificationChannel(channel);
   },
 
+  /**
+   * iOS: set the app icon number, 0 clears it.
+   * Android: launchers badge tray notifications, so 0 removes the app's delivered ones; otherwise no-op.
+   */
+  setBadgeCount(count: number): void {
+    native.setBadgeCount(count);
+  },
+
   events() {
     return events;
   },

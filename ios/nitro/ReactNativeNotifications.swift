@@ -61,6 +61,17 @@ class ReactNativeNotifications: HybridReactNativeNotificationsSpec {
     // Android-only API.
   }
 
+  func setBadgeCount(count: Double) throws {
+    let badge = max(0, Int(count))
+    if #available(iOS 16.0, *) {
+      UNUserNotificationCenter.current().setBadgeCount(badge) { error in
+        if let error { NSLog("Badge count failed: %@", error.localizedDescription) }
+      }
+    } else {
+      DispatchQueue.main.async { UIApplication.shared.applicationIconBadgeNumber = badge }
+    }
+  }
+
   func onTokenReceived(callback: @escaping (String) -> Void) throws {
     center.tokenHandler = callback
     // replay so registration order doesn't matter
